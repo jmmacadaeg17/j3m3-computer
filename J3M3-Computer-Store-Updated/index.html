@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>J3M3 Computer Store | Baguio</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+<div class="topline">Teodora Alozo Street BAGUIO CITY• Local Computer Store </div>
+<header class="store-header">
+    <a class="brand" href="#home">J3M3<span>.</span>
+        <small>COMPUTER STORE</small>
+    </a>
+    <button class="menu-toggle" type="button" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="store-nav" aria-label="Open navigation menu"><span></span>
+        <span>
+
+        </span>
+        <span>
+
+        </span>
+    </button>
+    <nav class="store-nav" id="store-nav">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a><a href="#custom-build">Custom Build</a><a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+        <a class="login-button icon-action" id="customer-login-link" href="login.html" aria-label="Optional customer login" title="Customer login (optional)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+            </svg>
+        </a>
+        <button class="login-button account-view-button icon-action" id="view-account-button" type="button" onclick="openCustomerAccount()" aria-label="View account" title="View account" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </button>
+        <button class="cart-button icon-action" onclick="toggleCart()" aria-label="Cart" title="Cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/>
+                <circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                <b id="cart-count">0</b></button><button class="cart-button tracking-button icon-action" onclick="openOrderTracking()" aria-label="Order tracking" title="Order tracking">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v13H3zM15 9h4l3 4v5h-7z"/>
+                        <circle cx="7.5" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+<section class="hero" id="home">
+    <div>
+        <label>LOCAL COMPUTER SHOP</label>
+        <h1>Let’s help design<br><i>your ideal system.</i></h1>
+        <p>Looking to buy computer items (laptop, desktop etc) or seeking computer assistance? Look at our product range – or contact us.</p>
+        <a class="cta" href="#shop">View Products here →</a>
+    </div>
+    <img src="img/J3M3 Computers Neon Tech Badge.png" alt="Shop Logo">
+</section>
+<div class="ticker">COMPUTERS　✳　LAPTOPS　✳　UPGRADES　✳　REPAIRS　✳　ACCESSORIES</div>
+<main>
+<section class="section" id="shop">
+    <div class="heading">
+        <div><label>SHOP J3M3</label>
+            <h2>Choose suitable <i> items.</i>
+            </h2>
+        </div>
+    <p>Please see below for a range of items for sale. Contact the shop to check price and availability.</p>
+</div>
+<div class="subhead">
+    <div>
+        <label>Newly arrived</label>
+        <h3>A selection of new items</h3></div><small>to help you begin</small>
+    </div>
+    <div class="arrival-carousel" id="new-arrivals">
+
+    </div>
+<div class="subhead stock">
+    <div>
+        <label>BROWSE THE CATALOG</label>
+        <h3>Laptops & products in stock</h3>
+    </div>
+</div>
+<div class="filters">
+    <button class="active" onclick="filterCategory('All',this)">All</button>
+    <button onclick="filterCategory('Laptop',this)">Laptops</button>
+    <button onclick="filterCategory('Desktop',this)">Computers</button>
+    <button onclick="filterCategory('Accessories',this)">Accessories</button>
+    <input id="search" placeholder="Search products..." oninput="renderProducts()">
+</div>
+    <div class="products" id="product-list"></div><div id="product-pagination" class="pagination"></div></section>
+<section class="section custom-build" id="custom-build"><div class="heading"><div><label>BUILD YOUR OWN PC</label><h2>Custom <i>Build.</i></h2></div><p>Choose available parts from the store price list. Your estimated total updates automatically.</p></div><div class="custom-build-grid"><div class="custom-build-options" id="custom-build-options"></div><aside class="custom-build-summary"><label>YOUR BUILD</label><h3>Price summary</h3><div id="custom-build-preview" class="custom-build-preview" aria-live="polite"><div class="build-preview-placeholder">Select components and a PC case to preview your build.</div></div><div id="custom-build-lines">Choose parts to start your build.</div><label class="build-order-type">Package type<select id="custom-build-order-type" onchange="updateCustomBuildTotal()"><option value="System Unit">System Unit Only</option><option value="Complete Set">Complete Set</option></select></label><small id="custom-build-package-note">System Unit Only selected.</small><div class="custom-build-total"><span>Estimated total</span><strong id="custom-build-total">₱0.00</strong></div><button class="cta" type="button" onclick="addCustomBuildToCart()">Add custom build to cart</button><small>Final compatibility and availability will be confirmed by J3M3 before fulfillment.</small></aside></div></section>
+<section class="services" id="services">
+    <div class="service-intro">
+        <label>MORE THAN A STORE</label>
+        <h2>Tech help, from<br><i>start to setup.</i>
+        </h2><p>Not sure which part or device to choose? Tell us what you need it for and we’ll help you check the options.</p>
+    </div>
+<div>
+<article>
+    <b>01</b><div><h3>Computer & Laptop Sales</h3>
+        <p>Browse computer options for study, work, and home use.</p>
+    </div>
+</article>
+<article>
+    <b>02</b><div><h3>Computer Troubleshooting</h3>
+        <p>Ask about checking common laptop and desktop problems.</p>
+    </div>
+</article>
+<article>
+    <b>03</b><div><h3>Upgrade & Installation</h3>
+        <p>Ask us about compatible memory, storage, and other upgrades.</p>
+    </div>
+</article>
+<article>
+    <b>04</b><div><h3>Accessories & Peripherals</h3>
+        <p>Find accessories to complete your desk or gaming setup.</p>
+    </div>
+</article>
+</div>
+</section>
+<section class="section about" id="about">
+    <label>A LITTLE ABOUT THE STORE</label>
+    <h2>Here to help with your <i>computer needs.</i></h2>
+    <div class="aboutgrid"><article><label>01 / OUR MISSION</label>
+        <h3>Help customers choose with confidence.</h3>
+        <p>We aim to make it easier to choose computer products by giving customers clear information, practical options, and help when they need it.</p>
+    </article>
+    <article>
+        <label>02 / OUR VISION</label>
+        <h3>Grow through good service and honest advice.</h3>
+        <p>We want J3M3 to be a computer shop customers in Baguio can return to for useful products, straightforward guidance, and dependable service.</p>
+    </article>
+</div>
+</section>
+
+<section class="contact" id="contact">
+    <div>
+        <label>NEED A HAND?</label>
+        <h2>Have a question?<br><i>Just message us.</i></h2>
+        <p>Message us about a product, its availability, or the kind of help you are looking for.</p>
+    </div>
+    <aside>
+        <label>VISIT OR MESSAGE</label>
+        <h3>J3M3 Computer Store</h3>
+        <div class="contact-details"><p><span aria-hidden="true">⌖</span><span>Baguio City, Philippines</span></p>
+            <p>
+                <span aria-hidden="true">☎</span>
+                <span>Phone number: 09056531635</span>
+            </p>
+            <p>
+                <span aria-hidden="true">◷</span>
+                <span>Store hours: Please message our Facebook Page for current hours</span>
+            </p>
+        </div>
+        <div class="connect-links">
+            <a class="cta" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Visit Facebook Page ↗</a>
+            <a class="cta" href="mailto:contact@j3m3computerstore.com">Email J3M3 ↗</a>
+        </div>
+    </aside>
+</section>
+</main>
+<dialog id="customer-account-dialog" class="account-dialog">
+    <div class="tracking-dialog-head"><div><label>MY ACCOUNT</label>
+        <h2>View account</h2>
+    </div>
+    <button type="button" onclick="closeCustomerAccount()" aria-label="Close account">×</button>
+</div>
+<div id="account-profile-status" class="account-profile-status">Loading account information…</div><div id="account-avatar-preview" class="profile-photo-preview profile-first"></div>
+<div class="account-readonly">
+    <label>REGISTERED EMAIL</label>
+    <input id="account-email-display" readonly>
+    <label>ACTIVE ROLE</label>
+    <input id="account-role-display" readonly></div>
+    <form id="customer-account-form" class="account-profile-form">
+        <label for="account-full-name">Full name</label>
+        <input id="account-full-name" required maxlength="100">
+        <label for="account-facebook-name">Facebook name</label>
+        <input id="account-facebook-name" required maxlength="100">
+        <label for="account-contact">Contact number</label>
+        <input id="account-contact" type="tel" maxlength="30">
+        <label for="account-address">Address</label>
+        <textarea id="account-address" rows="3" maxlength="500">
+
+        </textarea>
+        <label for="account-avatar">Profile picture (optional)</label>
+        <input id="account-avatar" type="file" accept="image/jpeg,image/png,image/webp">
+        
+        <p id="account-edit-cooldown" class="field-help">Profile details can be updated once every 14 days.</p>
+        <button class="cta" id="account-save-button" type="submit">Save changes</button>
+    </form>
+    <div class="account-actions">
+        <button type="button" class="secondary-button" onclick="customerLogout()">Log out</button>
+    </div>
+</dialog>
+<dialog id="order-tracking-dialog" class="tracking-dialog">
+    <div class="tracking-dialog-head"><div>
+        <label>ORDER TRACKING</label>
+        <h2>My orders</h2>
+    </div>
+    <button type="button" onclick="closeOrderTracking()" aria-label="Close order tracking">×</button>
+</div>
+<div id="customer-orders">
+    <p>Loading your orders…</p>
+</div>
+</dialog>
+<div id="product-preview" class="product-preview" onclick="if(event.target===this)closeProductPreview()">
+
+</div>
+<aside class="cart" id="cart">
+    <div class="carthead">
+        <h2>Your cart</h2>
+        <button onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items">
+
+    </div>
+    <div class="cartfoot">
+        <button type="button" class="secondary-button" onclick="continueShopping()">← Continue Shopping / Back to Shop</button>
+        <b>Subtotal: ₱<span id="cart-total">0</span></b>
+        <label for="delivery-method">Fulfillment method</label>
+        <select id="delivery-method" onchange="document.getElementById('delivery-carrier-wrap').hidden=this.value!=='Delivery';document.getElementById('pickup-location').hidden=this.value!=='Pickup';document.getElementById('pickup-schedule-fields').hidden=this.value!=='Pickup';updateDeliveryChoices()">
+            <option value="Pickup">Store pickup</option>
+            <option value="Delivery">Delivery</option>
+        </select>
+        <div id="delivery-carrier-wrap" hidden>
+            <label for="delivery-area">Delivery area</label>
+            <select id="delivery-area" onchange="updateDeliveryChoices()">
+                <option value="local">Baguio City / La Trinidad</option>
+                <option value="outside">Outside Baguio City / La Trinidad</option>
+            </select>
+            <label for="delivery-carrier">Delivery via</label>
+            <select id="delivery-carrier">
+                <option>Errand</option>
+                <option>Grab</option>
+            </select>
+            <small id="delivery-help">Baguio City and La Trinidad: Errand or Grab.</small>
+        </div>
+        <p id="pickup-location" class="payment-summary">Pickup location: <span id="pickup-address"></span>
+        </p>
+        <div id="pickup-schedule-fields">
+            <label for="pickup-date">Pickup date (within 7 days)</label>
+            <input id="pickup-date" type="date">
+            <label for="pickup-time">Pickup time</label>
+            <input id="pickup-time" type="time">
+        </div>
+        <label for="payment-method">Payment method</label>
+        <select id="payment-method" onchange="renderSelectedPaymentDetails()"></select>
+        <p id="payment-method-details" class="payment-summary"></p>
+        <label for="payment-plan">Payment option</label>
+        <select id="payment-plan" onchange="updatePaymentSummary()">
+            <option value="full">Full payment</option>
+            <option value="down">Downpayment (minimum ₱1,000)</option>
+        </select>
+        <p id="payment-summary" class="payment-summary">Full payment due.</p>
+        <small class="payment-rules">Downpayment reservations require the remaining balance within 7 days. Unpaid reservations are automatically marked voided when the store/admin page is opened after the deadline.</small>
+        <button class="cta" onclick="checkout()">Submit order request</button>
+        <small>GCash and Maya open a secure PayMongo checkout page when the merchant API is configured. Payment confirmation still needs to be checked by store staff.</small>
+    </div>
+</aside>
+<div id="shade" onclick="toggleCart()">
+
+</div>
+<div class="chatbot-widget">
+    <button class="chatbot-launch" onclick="toggleChatbot()" aria-label="Open message chat" title="Open chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5A2.5 2.5 0 0 1 4 13z"/>
+    </svg>
+</button>
+    <section id="chatbot-panel" class="chatbot-panel">
+        <header><b>J3M3 Assistant</b>
+            <button onclick="toggleChatbot()" aria-label="Close chat">×</button>
+        </header><div class="chat-topic-picker"><span>What can we help you with?</span><div><button type="button" onclick="chooseChatTopic('products')">Products</button>
+            <button type="button" onclick="chooseChatTopic('tech')">Tech Support</button>
+        </div>
+        <small id="chat-topic-label">Product questions</small><input type="hidden" id="chat-topic" value="products">
+    </div>
+    <div id="chat-messages" class="chat-messages"><div class="chat-msg bot-msg">Hi! Choose Products or Tech Support to get started.</div>
+</div>
+<form class="chat-form" onsubmit="event.preventDefault();sendChat()">
+    <div class="chat-tools">
+        <button type="button" class="emoji-group-button" onclick="toggleEmojiPicker()" aria-label="Open emoji picker">😊 Emoji</button>
+        <div id="emoji-picker" class="emoji-picker" hidden>
+            <button type="button" onclick="addChatEmoji('😊')">😊</button>
+            <button type="button" onclick="addChatEmoji('👍')">👍</button>
+            <button type="button" onclick="addChatEmoji('❤️')">❤️</button>
+            <button type="button" onclick="addChatEmoji('😂')">😂</button>
+            <button type="button" onclick="addChatEmoji('🙏')">🙏</button>
+            <button type="button" onclick="addChatEmoji('🎉')">🎉</button>
+            <button type="button" onclick="addChatEmoji('💻')">💻</button>
+            <button type="button" onclick="addChatEmoji('📦')">📦</button>
+        </div><label class="attach-button" title="Attach file">＋<input id="chat-attachment" type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain" hidden></label>
+    </div>
+    
+    <input id="chat-input" placeholder="Type your question..." aria-label="Your message">
+    <button type="submit">Send</button></form>
+</section>
+</div>
+<footer><a class="brand" href="#home">J3M3<span>.</span><small>COMPUTER STORE</small></a><p>Smarter tech choices start here. · Baguio City, Philippines</p><small>© 2026 J3M3 Computer Store</small>
+</footer>
+<script>document.addEventListener("DOMContentLoaded",()=>{const a=document.getElementById("pickup-address");if(a)a.textContent=(JSON.parse(localStorage.getItem("j3m3_store_info")||"{}").address||"Baguio City, Philippines — exact address to be set by Admin");});
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+
+</script>
+<script src="supabase-config.js">
+
+</script>
+<script src="script.js">
+
+</script>
+</body>
+</html>

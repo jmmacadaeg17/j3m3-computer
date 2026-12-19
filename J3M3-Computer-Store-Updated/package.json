@@ -1,0 +1,16 @@
+{
+  "name": "j3m3-computer-store",
+  "version": "3.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo Static site ready for Netlify"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.1.0"
+  }
+}
